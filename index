@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Tienda</title>
+
+<style>
+
+.comprar{
+
+  background: green;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="producto"
+     data-nombre="Nike Air"
+     data-precio="250000">
+
+  <button class="comprar">
+    Comprar
+  </button>
+
+</div>
+
+<script>
+
+let boton =
+document.querySelector(".comprar");
+
+boton.addEventListener("click", () => {
+
+   let producto =
+   boton.parentElement;
+
+   let nombre =
+   producto.dataset.nombre;
+
+   let precio =
+   producto.dataset.precio;
+
+   let carrito =
+   JSON.parse(localStorage.getItem("carrito")) || [];
+
+   carrito.push({
+      nombre,
+      precio
+   });
+
+   localStorage.setItem(
+      "carrito",
+      JSON.stringify(carrito)
+   );
+
+   alert("Producto agregado");
+
+});
+
+</script>
+
+</body>
+</html>
